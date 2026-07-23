@@ -1,0 +1,14 @@
+mapping_patrol_node:
+  ros__parameters:
+    use_sim_time: true
+    robot_id: robot_a
+    odom_topic: /robot_a/odom
+    cmd_vel_topic: /robot_a/cmd_vel
+    status_topic: /lcosr/slam/mapping_status
+    linear_speed: 0.15
+    angular_speed: 0.35
+    forward_distance_tolerance: 0.08
+    yaw_tolerance: 0.15
+    odom_timeout_sec: 2.0
+    max_stage_time_sec: 30.0
+    auto_start: true

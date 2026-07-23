@@ -1,0 +1,22 @@
+stages:
+  - name: DetectObjects
+    wait_sec: 1.0
+  - name: BuildMemory
+    wait_sec: 1.0
+  - name: AssignRoles
+    wait_sec: 1.0
+  - name: InsertCable
+    wait_for_reached: ["robot_a", "robot_b"]
+    timeout_sec: 60.0
+  - name: RecoverIfFailed
+    wait_for_reached: ["robot_b"]
+    timeout_sec: 60.0
+  - name: InsertCable
+    wait_for_reached: ["robot_a", "robot_b"]
+    timeout_sec: 60.0
+  - name: ConductivityCheck
+    wait_sec: 1.0
+  - name: MissionReport
+    wait_sec: 1.0
+  - name: Complete
+    wait_sec: 0.5

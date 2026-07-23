@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<package format="3">
+  <name>lcosr_bringup</name>
+  <version>0.1.0</version>
+  <description>LCOS-R bringup package. Provides launch files to start the core system: memory, task manager, quality gate, and black box recorder.</description>
+  <maintainer email="irischarles015@gmail.com">Charles</maintainer>
+  <license>MIT</license>
+
+  <depend>ament_index_python</depend>
+  <depend>rclpy</depend>
+  <exec_depend>lcosr_description</exec_depend>
+  <exec_depend>lcosr_sim</exec_depend>
+  <exec_depend>lcosr_multi_robot</exec_depend>
+  <exec_depend>lcosr_motion</exec_depend>
+  <exec_depend>lcosr_mission</exec_depend>
+  <exec_depend>lcosr_memory</exec_depend>
+  <exec_depend>lcosr_perception</exec_depend>
+  <exec_depend>lcosr_affordance</exec_depend>
+  <exec_depend>lcosr_task_manager</exec_depend>
+  <exec_depend>lcosr_quality_gate</exec_depend>
+  <exec_depend>lcosr_blackbox</exec_depend>
+  <exec_depend>lcosr_hardware_bridge</exec_depend>
+  <exec_depend>lcosr_visualization</exec_depend>
+  <exec_depend>lcosr_slam</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

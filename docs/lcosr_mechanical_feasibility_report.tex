@@ -1,0 +1,374 @@
+\documentclass[UTF8,12pt,a4paper]{ctexart}
+
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{listings}
+
+\geometry{left=2.5cm,right=2.5cm,top=2.6cm,bottom=2.6cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlist[itemize]{leftmargin=2em}
+\setlist[enumerate]{leftmargin=2em}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{LCOS-R 项目说明与机械可行性报告}
+\rhead{月面多机器人协同施工}
+\cfoot{\thepage}
+
+\definecolor{lcosrblue}{RGB}{31,78,121}
+\definecolor{lcosrgray}{RGB}{90,90,90}
+\definecolor{lightgray}{RGB}{245,245,245}
+
+\titleformat{\section}{\Large\bfseries\color{lcosrblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{lcosrblue}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  backgroundcolor=\color{lightgray},
+  frame=single,
+  columns=fullflexible
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{1.5cm}
+  {\zihao{1}\bfseries LCOS-R\\[0.3cm] 面向月球基地建设的月面多机器人自愈协同施工操作系统\par}
+  \vspace{0.8cm}
+  {\Large Reliability-Driven Lunar Construction Operating System\\ for Self-Healing Multi-Robot Cooperation\par}
+  \vspace{1.2cm}
+  {\zihao{2}\bfseries 项目进展、低成本硬件原型设想\\与机械工程可行性咨询报告\par}
+  \vspace{1.4cm}
+  \begin{tabular}{rl}
+    项目方向： & 月面基地建设多机器人协同智能操作 \\
+    当前阶段： & 软件仿真闭环较完整，低成本硬件原型准备阶段 \\
+    技术基础： & ROS2 Humble / Gazebo Classic / RViz2 / SLAM / Nav2 / SQLite \\
+    咨询重点： & 机械结构、实验台、低成本硬件搭建、可验证原型方案 \\
+  \end{tabular}
+  \vfill
+  {\large 供机械工程方向老师、实验室和指导专家评估参考\par}
+  \vspace{0.4cm}
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{项目背景与比赛任务}
+
+本项目面向创新创业、挑战杯或揭榜挂帅类机器人竞赛，题目方向为“面向月球基地建设的多机器人协同智能操作”。任务背景是未来月面基地建设场景下，多台机器人需要在未知、崎岖、弱通信、高返工代价的环境中完成勘察、搬运、组装和精细操作等任务。
+
+比赛任务大体包括：
+\begin{enumerate}
+  \item 未知场景协同勘察；
+  \item 大尺寸设备协同搬运；
+  \item 关键设施协同组装；
+  \item 精细化灵巧操作，包括线缆和电连接器插接、锁紧和导通检测。
+\end{enumerate}
+
+线上提交材料通常包括机器人设计报告、机器人三维数字模型、完整源程序，以及不少于 5 分钟、1080P、有中文字幕的测试视频。线下比测方向要求更高，可能包括至少 2 台机器人、室外模拟月面崎岖松软地形移动、机械臂操作、无 GPS 和无外部定位基站条件下的感知建图导航、多机器人任务自主分配与协同控制，以及抓取失败重试、插接偏差修正等简单故障恢复能力。
+
+需要说明的是，本项目当前并不准备直接宣称已经完成线下全部硬件指标，而是希望先完成一个阶段性、可展示、可验证的原型：软件仿真闭环尽量完整，低成本硬件验证尽量真实，机械结构和实验台方案尽量可落地。由于比赛通知较晚、准备时间紧张，本阶段更重视能力验证和技术路线可行性。
+
+\section{项目定位与总体思路}
+
+项目名称暂定为：
+
+\begin{center}
+\textbf{LCOS-R：面向月球基地建设的月面多机器人自愈协同施工操作系统}\
+\textbf{Reliability-Driven Lunar Construction Operating System for Self-Healing Multi-Robot Cooperation}
+\end{center}
+
+本项目不是单纯做一辆小车，也不是单纯做 SLAM、Nav2 或机械臂，而是希望构建一个“月面多机器人施工操作系统原型”。核心目标是让多机器人施工任务在未知、不确定、弱通信、高返工代价的环境下做到：
+
+\begin{center}
+\textbf{可感知、可记忆、可分工、可执行、可验证、可恢复、可复盘。}
+\end{center}
+
+一句话概括：
+
+\begin{quote}
+LCOS-R 的核心不是让机器人简单“动起来”，而是让月面施工任务在不确定环境下“可推进、可验证、可恢复、可复盘”。
+\end{quote}
+
+当前项目的主要创新不是某一个单点算法，而是把感知证据、施工记忆、角色分配、任务恢复、质量门控和黑匣子复盘串成完整闭环。SLAM、Nav2、小车和机械臂都是底层能力，最终服务于“可靠施工任务闭环”。
+
+\section{核心概念说明}
+
+为了便于机械工程方向老师理解，以下尽量不用过度学术化语言描述项目核心概念。
+
+\subsection{EW-CMF：证据加权施工记忆场}
+
+系统不是只记录地图坐标，而是记录“施工对象”的综合证据，例如对象编号、类型、来源机器人、来源传感器、置信度、位置、风险、状态和可操作性。当前工程实现中，EW-CMF 以 SQLite 数据库 \texttt{memory.db} 作为载体。
+
+例如，当相机识别到连接器底座 \texttt{connector\_base} 后，系统会把它写入施工记忆。任务系统会检查记忆库中是否存在该对象，如果没有证据，就不会进入插接阶段。
+
+\subsection{Affordance Field：施工可供性场}
+
+Affordance 可以理解为“这个东西能被怎样操作”。例如某个对象可以被搬运、支撑、插接或检查。系统识别到对象后，不只是知道“这里有一个东西”，还要知道它在施工任务中能起什么作用。
+
+\subsection{Role Fluidity：多机器人角色流体化}
+
+机器人不是固定身份，而是根据任务阶段切换角色。例如：
+
+\begin{itemize}
+  \item 插接阶段：\texttt{robot\_a = Operator}，负责操作；\texttt{robot\_b = Anchor}，负责支撑或辅助定位；
+  \item 恢复阶段：\texttt{robot\_b = Inspector}，负责检查故障原因。
+\end{itemize}
+
+这种方式比固定“一号车永远搬运、二号车永远巡检”更适合不确定施工场景。
+
+\subsection{Self-Healing Task Graph：自愈任务图}
+
+如果插接失败或质量检测不通过，系统不会简单结束任务，而是进入检查、恢复、重试流程。当前实现属于任务图层面的确定性恢复，后续可以扩展为更复杂的动态重规划。
+
+\subsection{Quality Gate：质量门控}
+
+项目强调“不是动作完成就算完成”。例如电连接器插接任务，不能只看机械臂有没有移动到目标点，而要看导通、电阻、接触状态、锁紧状态和对象存在性等质量证据。只有质量证据通过，任务才进入下一阶段。
+
+\subsection{Blackbox：数字黑匣子}
+
+Blackbox 记录任务阶段、角色分配、故障、恢复、导通结果和最终报告。它类似航天任务中的过程记录，用于远程监管、故障复盘和后续改进。
+
+\section{当前软件与仿真进展}
+
+目前团队已完成较多软件和仿真基础，说明项目不是停留在概念层面。主要进展如下：
+
+\begin{enumerate}
+  \item 搭建 ROS2 Humble + Gazebo Classic + RViz2 工程框架；
+  \item 完成双机器人 Gazebo 仿真：\texttt{robot\_a} 和 \texttt{robot\_b}；
+  \item 每台车具备 \texttt{/cmd\_vel}、\texttt{/odom}、\texttt{/scan}、camera 等基础 topic；
+  \item 实现 ArUco 视觉识别，可识别 \texttt{connector\_base} 等施工目标；
+  \item 实现 Affordance + SQLite 施工记忆，把识别对象写入 \texttt{memory.db}；
+  \item 实现 Evidence-gated mission：没有 \texttt{connector\_base} 证据时，任务不会进入插接阶段；
+  \item 实现角色管理：InsertCable 阶段 \texttt{robot\_a=Operator}、\texttt{robot\_b=Anchor}，RecoverIfFailed 阶段 \texttt{robot\_b=Inspector}；
+  \item 实现简易 waypoint motion，双车可根据角色目标点移动并反馈 \texttt{REACHED / FAILED}；
+  \item 实现导通证据桥，模拟 continuity、resistance、contact\_force 等导通检测数据；
+  \item 实现 Quality Gate：只有 \texttt{InsertionVerified} 通过后才进入 MissionReport；
+  \item 实现 Blackbox，生成 \texttt{mission\_report.json}，记录任务、角色、运动、质量门控和恢复过程；
+  \item 搭建 enhanced lunar yard 月面施工仿真场景；
+  \item 实现 RViz mission marker 可视化；
+  \item V5A：\texttt{robot\_a} 已接入 SLAM Toolbox，能基于 \texttt{/robot\_a/scan} 做建图；
+  \item V5A-B：一键 SLAM bringup，可一条命令启动 Gazebo + SLAM + RViz；
+  \item V5A-C：自动巡航建图，\texttt{robot\_a} 可按预设路线巡航，为保存地图和后续 Nav2 做准备；
+  \item V5B：已建立 robot\_a Nav2 参数、launch 和 RViz 入口，等待生成地图后做完整端到端导航验收。
+\end{enumerate}
+
+总体而言，软件层面已经形成“识别目标---写入施工记忆---任务门控---角色分配---运动执行---导通证据---质量门控---黑匣子复盘”的闭环。
+
+\section{当前低成本硬件原型设想}
+
+当前硬件路线定位为低成本、可改造、可迭代原型，不追求一开始达到工业级机器人能力。初步设想如下：
+
+\begin{itemize}
+  \item 参考或改造 SunFounder 兼容 Arduino Uno R3 的火星车 / 智能小车套件；
+  \item 先做一个放大版车体；
+  \item 车体上安装机械臂，朋友已购买两个机械臂；
+  \item 太阳能板做折叠式展示结构，主要用于月面基地建设概念表达；
+  \item 加摄像头，用于 ArUco 或目标识别；
+  \item 可加 LiDAR、超声波、IMU、编码器等传感器；
+  \item 车体保留扩展接口；
+  \item 使用 Arduino / ESP32 做导通检测；
+  \item 使用 3D 打印夹具、导向槽和连接器固定结构做插接测试台；
+  \item 重点先做“可演示、可验证”的原型，不追求一次性达到线下比赛全部指标。
+\end{itemize}
+
+\section{与机械工程实验室的结合点}
+
+项目当前的短板主要集中在机械结构、加工装配和低成本硬件验证方面，这些正好与机械工程实验室经验高度相关。
+
+可能结合点包括：
+
+\begin{enumerate}
+  \item 小车底盘放大后的结构强度、轮距、轴距、重心和承载能力评估；
+  \item 机械臂安装位置、底座加固、配重和支撑方式设计；
+  \item 机械臂工作时的晃动、末端精度和重复定位能力评估；
+  \item 机械臂末端夹爪、插接夹持器和导向结构设计；
+  \item 电连接器插接测试台，包括固定、导向、限位和容错结构；
+  \item 3D 打印夹具、传感器支架、线缆固定结构；
+  \item 折叠式太阳能板展示结构设计；
+  \item 小型月面施工场景沙盘或测试场地设计；
+  \item 硬件 MVP 的可加工性和可装配性评估。
+\end{enumerate}
+
+\section{目前短板与风险}
+
+\begin{enumerate}
+  \item \textbf{机械结构经验不足：} 小车放大、机械臂安装、重心稳定、夹具设计等方面需要专业建议。
+  \item \textbf{硬件原型尚未完成：} 当前软件仿真闭环较多，真实硬件还处于方案准备阶段。
+  \item \textbf{机械臂精度和刚度未知：} 低成本机械臂是否适合插接、夹持和锁紧演示，需要评估。
+  \item \textbf{插接测试台缺少设计：} 连接器固定、导向槽、限位结构和导通检测电路需要进一步设计。
+  \item \textbf{传感器固定与布线经验不足：} 摄像头、LiDAR、IMU、ESP32 等需要合理安装。
+  \item \textbf{比赛时间紧：} 需要聚焦最小可展示原型，而不是完整工业级机器人。
+\end{enumerate}
+
+\section{希望请教和可能需要的支持}
+
+希望请机械工程方向老师重点评估以下问题：
+
+\begin{enumerate}
+  \item 小车底盘放大 + 机械臂 + 摄像头/传感器 + 插接测试台这条路线是否合理；
+  \item 机械臂安装在小车上是否会导致重心、稳定性、承载和晃动问题；
+  \item 低成本机械臂是否适合做夹持、插接、锁紧和搬运的演示；
+  \item 如何设计一个简单、低成本、可重复验证的连接器插接测试台；
+  \item 3D 打印夹具、导向槽、连接器固定结构如何设计；
+  \item 折叠式太阳能板结构如何做得简单可靠；
+  \item 是否有合适的低成本底盘、舵机、步进电机、机械臂、连接器、传感器和开发板建议；
+  \item 是否可以借鉴实验室在加工、3D 打印、装配和夹具设计方面的经验；
+  \item 如何把软件中的 Quality Gate 和真实导通检测硬件结合；
+  \item 从机械工程比赛或科研展示角度看，怎样的硬件展示最有说服力。
+\end{enumerate}
+
+本说明不是直接要求实验室提供设备或资源，而是希望先请老师从专业角度判断技术路线和机械原型是否可行。如果后续条件允许，再进一步沟通可能的结构评估、加工建议或实验支持。
+
+\section{最小硬件验证原型 MVP}
+
+建议最小硬件原型如下：
+
+\begin{enumerate}
+  \item 两台低成本移动底盘，至少能展示双车协同；
+  \item 一台或两台车安装简易机械臂；
+  \item 机械臂末端安装夹爪或插接夹持器；
+  \item 搭建小型连接器插接测试台；
+  \item ESP32 / Arduino 做导通检测；
+  \item 连接器插入后，ROS2 接收到 continuity / resistance / contact 状态；
+  \item Quality Gate 根据真实导通数据判断任务是否通过；
+  \item 如果失败，系统记录 failed 并进入 RecoverIfFailed；
+  \item Blackbox 输出 mission\_report；
+  \item 视频中展示识别目标、移动、角色分配、插接、导通验证、失败恢复或通过。
+\end{enumerate}
+
+这个 MVP 的关键价值在于证明：
+
+\begin{quote}
+机械动作可以产生真实物理证据，软件系统根据证据决定任务是否继续，而不是简单按脚本推进。
+\end{quote}
+
+\section{硬件 MVP 模块清单}
+
+\small
+\begin{longtable}{p{2.8cm}p{3.2cm}p{4.3cm}p{4.3cm}}
+\toprule
+\textbf{模块} & \textbf{用途} & \textbf{低成本方案} & \textbf{需要实验室建议的地方} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{模块} & \textbf{用途} & \textbf{低成本方案} & \textbf{需要实验室建议的地方} \\
+\midrule
+\endhead
+移动底盘 & 展示双车协同移动、运输和巡检 & Arduino / ESP32 小车套件、四轮或履带底盘、开源火星车结构 & 底盘放大比例、轮距轴距、重心、承载、电机扭矩、结构强度 \\
+机械臂 & 展示夹持、插接、锁紧等操作 & 已购买的低成本舵机机械臂，先做轻载演示 & 安装位置、刚度、重复定位精度、末端晃动、是否需要支撑或配重 \\
+摄像头 & 识别 ArUco / connector\_base & USB 摄像头、树莓派摄像头、ESP32-CAM & 固定位置、视角、高度、抗震、遮挡问题 \\
+LiDAR / 超声波 & 避障、建图或近距离检测 & 低成本 2D LiDAR、超声波模块 & 安装高度、视场遮挡、固定支架、走线保护 \\
+IMU / 编码器 & 辅助里程计和运动状态判断 & MPU6050 / BNO055 / 电机编码器 & 安装位置、减震、标定方式、线缆固定 \\
+Arduino / ESP32 & 导通检测、传感器采集、串口桥接 & ESP32 / Arduino Uno / Nano & 串口通信稳定性、电源隔离、接口保护、安装固定 \\
+电连接器 & 模拟线缆插接任务 & 航插替代件、DC 插头、XT30/XT60、排针连接器等 & 哪类连接器适合低成本重复插拔，如何固定和导向 \\
+夹具 / 导向槽 & 固定连接器并降低插接难度 & 3D 打印夹具、V 型导向槽、限位块 & 公差设计、材料强度、是否需要金属嵌件、误差容忍 \\
+折叠太阳能板 & 月面基地建设概念展示 & 亚克力板 / 轻薄塑料板 + 合页 + 3D 打印支架 & 折叠机构、锁止方式、轻量化、外观效果 \\
+3D 打印结构 & 车体扩展、传感器支架、夹具、导向结构 & PLA / PETG 3D 打印件 & 哪些部位适合打印，哪些部位需要加强或改用金属 \\
+导通检测电路 & 真实质量门控输入 & ESP32 GPIO + 分压 / 小电流检测 / 电阻测量 & 电路安全、接触抖动滤波、阈值设置、重复测试可靠性 \\
+小型月面场景 & 视频展示环境 & 沙盘、泡沫板、碎石、3D 打印障碍物 & 地形材料、轮子打滑、展示效果、可重复布置方式 \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{阶段计划}
+
+\subsection{阶段 1：继续完善软件导航能力}
+
+完成 V5B robot\_a Nav2 单车导航，保存地图，并在 RViz 中点击目标点，让 robot\_a 自动规划路径到达。
+
+\subsection{阶段 2：双车共享地图与协同}
+
+让 robot\_a 和 robot\_b 共享地图，各自执行导航任务，为后续多车协同调度做准备。
+
+\subsection{阶段 3：任务系统接入 Nav2}
+
+让 role\_goal\_dispatcher 不再只发固定坐标，而是调用 Nav2 NavigateToPose action，使施工任务真正接到导航后端。
+
+\subsection{阶段 4：低成本硬件导通桥}
+
+让 Arduino / ESP32 输出导通 JSON，ROS2 接收真实导通数据，Quality Gate 根据真实数据判断通过或失败。
+
+\subsection{阶段 5：机械结构与插接测试台}
+
+完成小车平台、机械臂安装、连接器夹具、3D 打印结构、折叠太阳能板和简易月面施工场景。
+
+\subsection{阶段 6：比赛材料}
+
+形成设计报告、三维模型、完整源代码、不少于 5 分钟测试视频、PPT 和答辩稿。
+
+\section{项目亮点摘要}
+
+\begin{enumerate}
+  \item LCOS-R 不是单纯小车或机械臂项目，而是面向月面施工的多机器人操作系统原型。
+  \item 系统目标是让施工任务可推进、可验证、可恢复、可复盘。
+  \item 已完成 ROS2 + Gazebo 双机器人仿真，具备基础运动、里程计、雷达和相机接口。
+  \item 已实现 ArUco 识别和施工记忆库，可记录施工对象、来源、置信度、风险和状态。
+  \item 已实现 evidence-gated mission，没有连接器证据时任务不会进入插接阶段。
+  \item 已实现多机器人角色流体化，例如 Operator、Anchor、Inspector 等角色随任务阶段切换。
+  \item 已实现导通检测模拟和 Quality Gate，质量证据通过后才放行任务。
+  \item 已实现 Blackbox 数字黑匣子，可生成 mission\_report 记录任务、角色、质量和恢复过程。
+  \item 已接入 SLAM Toolbox，并完成 robot\_a 的建图和自动巡航建图准备。
+  \item 当前正准备把软件闭环接入低成本硬件，包括移动底盘、机械臂、连接器插接测试台和 ESP32/Arduino 导通检测。
+\end{enumerate}
+
+\section{具体请教问题清单}
+
+\subsection{机械结构}
+\begin{enumerate}
+  \item 小车底盘放大后，机械臂安装位置、重心高度和结构稳定性应如何评估？
+  \item 如果机械臂伸出夹持或插接，车体是否容易晃动或倾覆，是否需要支撑腿或配重？
+\end{enumerate}
+
+\subsection{底盘}
+\begin{enumerate}
+  \item 低成本小车底盘应该选履带式、四轮式还是六轮式，哪种更适合月面崎岖场景展示？
+  \item 如果基于 Arduino 小车套件放大，车架材料、轮距、轴距和电机扭矩应注意哪些问题？
+\end{enumerate}
+
+\subsection{机械臂}
+\begin{enumerate}
+  \item 已购买的低成本机械臂是否适合做夹持、插接、锁紧演示，如何判断其刚度和重复定位精度是否够用？
+  \item 机械臂末端夹爪或插接夹持器应该如何设计，才能降低插接偏差？
+\end{enumerate}
+
+\subsection{插接测试台}
+\begin{enumerate}
+  \item 如何设计一个简单可靠的连接器插接测试台，包括连接器固定、导向槽、限位和误差容忍？
+  \item 插接测试台是否适合用 3D 打印件实现，哪些部位需要金属件或加强结构？
+\end{enumerate}
+
+\subsection{传感器与电气}
+\begin{enumerate}
+  \item 摄像头、LiDAR / 超声波、IMU、编码器在小车上的安装位置和固定方式有什么建议？
+  \item ESP32 / Arduino 做导通检测时，如何设计低风险、低成本、可重复测试的电路？
+\end{enumerate}
+
+\subsection{加工与展示}
+\begin{enumerate}
+  \item 如果要做 3D 打印夹具、导向槽、太阳能板折叠结构，哪些部分适合实验室加工或学生协助设计？
+  \item 从机械工程比赛展示角度，哪一种硬件原型最容易体现项目价值：双车协同、机械臂插接，还是连接器导通测试台？
+\end{enumerate}
+
+\section{结语}
+
+本项目当前的软件仿真和任务闭环已经推进较多，但真实硬件和机械结构仍处于准备阶段。团队希望通过一个低成本、可验证的硬件原型，把“线缆插接 + 导通检测 + 质量门控 + 黑匣子复盘”这条主线展示出来。
+
+由于比赛准备时间较紧，本阶段首先希望完成能力验证和阶段性演示，而不是直接宣称完成完整线下硬件指标。希望机械工程方向老师能够从结构、加工、装配、实验台和低成本硬件可行性角度帮助评估方案，指出应简化的部分、应优先验证的部分，以及可能适合实验室条件支持的部分。
+
+\end{document}

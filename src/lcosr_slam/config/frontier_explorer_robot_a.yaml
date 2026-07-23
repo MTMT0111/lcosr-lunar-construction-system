@@ -1,0 +1,23 @@
+frontier_explorer_node:
+  ros__parameters:
+    use_sim_time: true
+    robot_id: robot_a
+    map_topic: /map
+    odom_topic: /robot_a/odom
+    scan_topic: /robot_a/scan
+    cmd_vel_topic: /robot_a/cmd_vel
+    status_topic: /lcosr/slam/exploration_status
+    frontier_marker_topic: /lcosr/slam/frontiers
+    goal_topic: /lcosr/slam/current_exploration_goal
+    linear_speed: 0.15
+    angular_speed: 0.35
+    goal_tolerance: 0.25
+    yaw_tolerance: 0.25
+    obstacle_stop_distance: 0.45
+    frontier_min_cluster_size: 5
+    unknown_ratio_stop_threshold: 0.05
+    map_timeout_sec: 3.0
+    odom_timeout_sec: 2.0
+    stuck_timeout_sec: 8.0
+    stuck_distance_epsilon: 0.05
+    max_exploration_time_sec: 180.0

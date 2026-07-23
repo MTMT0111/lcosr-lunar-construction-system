@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<package format="3">
+  <name>lcosr_sim</name>
+  <version>0.3.0</version>
+  <description>LCOS-R V3 Gazebo Classic simulation package for dual differential drive robots.</description>
+  <maintainer email="irischarles015@gmail.com">Charles</maintainer>
+  <license>MIT</license>
+
+  <depend>ament_index_python</depend>
+  <depend>gazebo_ros</depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>lcosr_description</depend>
+  <depend>rclpy</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>sensor_msgs</depend>
+  <depend>xacro</depend>
+
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

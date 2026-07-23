@@ -1,0 +1,21 @@
+material ArucoBoard/Tag4
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      ambient 1.0 1.0 1.0 1.0
+      diffuse 1.0 1.0 1.0 1.0
+      emissive 0.8 0.8 0.8 1.0
+      scene_blend alpha_blend
+
+      texture_unit
+      {
+        texture aruco_4.png
+        filtering anisotropic
+        max_anisotropy 16
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+material Lunar/Regolith
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.36 0.36 0.38 1.0
+      diffuse 0.40 0.40 0.42 1.0
+      specular 0.0 0.0 0.0 1.0 4.0
+      emissive 0.0 0.0 0.0 1.0
+    }
+  }
+}

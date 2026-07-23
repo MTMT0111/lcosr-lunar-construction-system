@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<package format="3">
+  <name>lcosr_memory</name>
+  <version>0.1.0</version>
+  <description>Evidence-Weighted Construction Memory Field (EW-CMF) node. Stores object evidence from perception into SQLite database for shared multi-robot memory.</description>
+  <maintainer email="irischarles015@gmail.com">Charles</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>lcosr_interfaces</depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

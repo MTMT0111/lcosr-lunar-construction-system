@@ -1,0 +1,21 @@
+DetectObjects:
+  robot_a: Scout
+  robot_b: Inspector
+BuildMemory:
+  robot_a: Scout
+  robot_b: Inspector
+AssignRoles:
+  robot_a: Operator
+  robot_b: Anchor
+InsertCable:
+  robot_a: Operator
+  robot_b: Anchor
+RecoverIfFailed:
+  robot_a: Operator
+  robot_b: Inspector
+ConductivityCheck:
+  robot_a: Operator
+  robot_b: Anchor
+MissionReport:
+  robot_a: Idle
+  robot_b: Idle

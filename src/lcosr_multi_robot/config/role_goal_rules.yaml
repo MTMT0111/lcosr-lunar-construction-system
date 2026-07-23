@@ -1,0 +1,41 @@
+InsertCable:
+  robot_a:
+    role: Operator
+    goal_name: operator_pose
+    x: 1.2
+    y: 0.2
+    yaw: 0.0
+  robot_b:
+    role: Anchor
+    goal_name: anchor_pose
+    x: 1.0
+    y: -0.5
+    yaw: 0.0
+
+RecoverIfFailed:
+  robot_a:
+    role: Operator
+    goal_name: operator_pose
+    x: 1.2
+    y: 0.2
+    yaw: 0.0
+  robot_b:
+    role: Inspector
+    goal_name: inspect_pose
+    x: 1.2
+    y: 0.5
+    yaw: 0.0
+
+MissionReport:
+  robot_a:
+    role: Idle
+    goal_name: return_pose_a
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+  robot_b:
+    role: Idle
+    goal_name: return_pose_b
+    x: 1.0
+    y: 0.0
+    yaw: 0.0

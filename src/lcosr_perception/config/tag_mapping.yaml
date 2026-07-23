@@ -1,0 +1,21 @@
+tags:
+  1:
+    object_id: truss_01
+    object_type: truss
+    affordances: [grasp, support]
+  2:
+    object_id: cable_01
+    object_type: cable
+    affordances: [guide]
+  3:
+    object_id: connector_plug
+    object_type: connector
+    affordances: [insert]
+  4:
+    object_id: connector_base
+    object_type: connector
+    affordances: [insert, inspect]
+  5:
+    object_id: anchor_point
+    object_type: anchor
+    affordances: [anchor, support]

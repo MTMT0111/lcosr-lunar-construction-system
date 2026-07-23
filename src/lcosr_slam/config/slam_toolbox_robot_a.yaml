@@ -1,0 +1,37 @@
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+    odom_frame: robot_a_odom
+    map_frame: map
+    base_frame: robot_a_base_link
+    scan_topic: /robot_a/scan
+    mode: mapping
+    resolution: 0.05
+    max_laser_range: 8.0
+    transform_timeout: 0.2
+    minimum_time_interval: 0.5
+    map_update_interval: 2.0
+    publish_map_to_odom_tf: true
+    tf_buffer_duration: 30.0
+    map_start_pose: [0.0, 0.0, 0.0]
+    throttle_scans: 1
+    transform_publish_period: 0.05
+
+async_slam_toolbox_node:
+  ros__parameters:
+    use_sim_time: true
+    odom_frame: robot_a_odom
+    map_frame: map
+    base_frame: robot_a_base_link
+    scan_topic: /robot_a/scan
+    mode: mapping
+    resolution: 0.05
+    max_laser_range: 8.0
+    transform_timeout: 0.2
+    minimum_time_interval: 0.5
+    map_update_interval: 2.0
+    publish_map_to_odom_tf: true
+    tf_buffer_duration: 30.0
+    map_start_pose: [0.0, 0.0, 0.0]
+    throttle_scans: 1
+    transform_publish_period: 0.05

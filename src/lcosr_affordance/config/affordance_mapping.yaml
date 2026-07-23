@@ -1,0 +1,13 @@
+object_types:
+  truss:
+    affordances: [grasp, support]
+    risk_level: low
+  cable:
+    affordances: [guide]
+    risk_level: low
+  connector:
+    affordances: [insert, inspect]
+    risk_level: medium
+  anchor:
+    affordances: [anchor, support]
+    risk_level: medium

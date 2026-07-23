@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="aruco_board">
+    <static>true</static>
+    <link name="board_link">
+      <pose>0 0 0 0 0 0</pose>
+      <collision name="collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.02 0.35 0.35</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <pose>0 0 0 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.02 0.35 0.35</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://aruco_board/materials/scripts</uri>
+            <uri>model://aruco_board/materials/textures</uri>
+            <name>ArucoBoard/Tag4</name>
+          </script>
+          <ambient>1.0 1.0 1.0 1.0</ambient>
+          <diffuse>1.0 1.0 1.0 1.0</diffuse>
+          <specular>0.0 0.0 0.0 1.0</specular>
+          <emissive>0.65 0.65 0.65 1.0</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

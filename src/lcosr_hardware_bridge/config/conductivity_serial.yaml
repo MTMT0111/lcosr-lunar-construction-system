@@ -1,0 +1,9 @@
+conductivity_serial_bridge_node:
+  ros__parameters:
+    port: "/dev/ttyUSB0"
+    baudrate: 115200
+    connector_id_default: "connector_base"
+    publish_topic: "/lcosr/conductivity/status"
+    read_timeout_sec: 1.0
+    stale_timeout_sec: 5.0
+    allow_mock_stdin: false

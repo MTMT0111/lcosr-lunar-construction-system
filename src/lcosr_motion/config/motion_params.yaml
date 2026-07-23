@@ -1,0 +1,10 @@
+simple_waypoint_controller:
+  ros__parameters:
+    robots: ["robot_a", "robot_b"]
+    goal_tolerance: 0.10
+    yaw_tolerance: 0.20
+    max_linear_speed: 0.20
+    max_angular_speed: 0.60
+    control_rate: 10.0
+    odom_timeout_sec: 2.0
+    motion_timeout_sec: 30.0

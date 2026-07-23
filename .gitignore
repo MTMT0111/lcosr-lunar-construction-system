@@ -1,0 +1,43 @@
+# ROS 2 / colcon build outputs
+build/
+install/
+log/
+
+# Local tooling and editor state
+.agents/
+.claude/
+.codex/
+.config/
+.gazebo/
+.ignition/
+.rviz2/
+.sdformat/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# LaTeX intermediate files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS files
+.DS_Store
+Thumbs.db

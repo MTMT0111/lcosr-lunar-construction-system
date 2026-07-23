@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<package format="3">
+  <name>lcosr_motion</name>
+  <version>0.4.0</version>
+  <description>LCOS-R V4A simple waypoint motion control package for dual robots.</description>
+  <maintainer email="irischarles015@gmail.com">Charles</maintainer>
+  <license>MIT</license>
+
+  <depend>ament_index_python</depend>
+  <depend>geometry_msgs</depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>nav_msgs</depend>
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>lcosr_interfaces</depend>
+
+  <exec_depend>python3-yaml</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,7 @@
+InsertionVerified:
+  required_object_id: connector_base
+  max_resistance_ohm: 0.5
+  min_contact_force_n: 1.0
+  max_contact_force_n: 10.0
+  pass_score: 0.95
+  fail_score: 0.2
